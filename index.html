@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilal Aouli — Portfolio | Développeur web débutant &amp; Sciences économiques et juridiques</title>
+  <meta name="description" content="Portfolio interactif de Bilal Aouli : entrée spatiale 3D, compétences en grille animée, repères chiffrés animés, galerie 3D Coverflow des projets (Khdma AGRI et Blaste) et contact." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#profil" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Fond étoilé subtil + halo lié au mouvement de la souris -->
+  <div id="starfield-bg" aria-hidden="true"></div>
+  <div id="mouse-aura" aria-hidden="true"></div>
+
+  <!-- Couche des curseurs blancs unifiés (#FFFFFF) -->
+  <div id="white-swarm-layer" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       1. BARRE DE NAVIGATION STICKY (IDENTITÉ DU 1ER PORTFOLIO)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#profil" class="brand">
+        <span class="brand-badge" aria-hidden="true">BA</span>
+        <span>Bilal Aouli</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="nav-cta-btn">Me contacter</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO / PROFIL (#profil) — ENTRÉE TUNNEL 3D + ORBE SATURNE SUBTIL
+         ==================================================================== -->
+    <section id="profil" class="hero-section" data-section-group="profil">
+      <!-- Orbe spatiale avec anneau inclinée inspirée de la 2e vidéo (adaptée aux couleurs Crimson/Noir) -->
+      <div class="cosmic-orb-wrap" aria-hidden="true">
+        <div class="cosmic-orb"></div>
+        <div class="cosmic-ring"></div>
+        <div class="cosmic-moon"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-mega-word" data-build="DISPLAY_HERO • 1140×170">PORTFOLIO</div>
+
+        <div class="hero-stage">
+          <!-- Colonne gauche : présentation -->
+          <div class="hero-left" data-build="HERO_INTRO • 440×380">
+            <div class="hero-eyebrow">Douar Lbibat • Chtouka Aït Baha • Maroc</div>
+            <p class="hero-greeting" data-type="Bonjour, je suis">Bonjour, je suis</p>
+            <h1 class="hero-name" data-type="BILAL AOULI.">BILAL AOULI.</h1>
+            <p class="hero-role" data-type="Développeur web débutant (HTML/CSS) • Licence en sciences économiques et juridiques">
+              Développeur web débutant (HTML/CSS) • Licence en sciences économiques et juridiques
+            </p>
+            <p class="hero-bio" data-type="Développeur web débutant en HTML et CSS, diplômé d’une licence en sciences économiques et juridiques à Aït Melloul (2022–2025) et titulaire d’un baccalauréat en sciences physiques (2022).">
+              Développeur web débutant en HTML et CSS, diplômé d’une licence en sciences économiques et juridiques à Aït Melloul (2022–2025) et titulaire d’un baccalauréat en sciences physiques (2022).
+            </p>
+            <div class="hero-cta-row">
+              <a href="#projets" class="btn-crimson">Explorer mes projets</a>
+              <a href="#contact" class="btn-surface">Me contacter</a>
+            </div>
+          </div>
+
+          <!-- Colonne centrale : portrait vertical 3:4 -->
+          <figure id="heroPortraitFrame" class="hero-portrait-frame" data-build="PORTRAIT_CARD • 340×450">
+            <label class="portrait-upload-pill" title="Charger ou remplacer la photo de profil">
+              <span>Changer photo</span>
+              <input id="portraitFileInput" type="file" accept="image/*" hidden />
+            </label>
+
+            <img
+              id="heroPortraitImg"
+              src="bilal-profil.png"
+              alt="Portrait de Bilal Aouli"
+              class="hero-portrait-img"
+              onerror="this.style.display='none';this.parentElement.classList.add('no-photo');"
+            />
+
+            <div class="hero-portrait-fallback" aria-hidden="true">
+              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="44" cy="30" r="15" stroke="#525252" stroke-width="2" />
+                <path d="M18 76C18 59 29 50 44 50C59 50 70 59 70 76" stroke="#525252" stroke-width="2" />
+              </svg>
+              <span class="mono" style="font-size: 0.72rem;">bilal-profil.png</span>
+              <span style="font-size: 0.74rem; max-width: 210px;">Placez bilal-profil.png dans le dossier ou cliquez sur « Changer photo »</span>
+            </div>
+          </figure>
+
+          <!-- Colonne droite : repères fidèles avec animation fly-in au scroll -->
+          <div class="hero-metrics">
+            <div class="metric-tile spatial-fly-card" data-build="KPI_PARCOURS • 220×110">
+              <div class="metric-num">2025</div>
+              <div class="metric-label">Licence Éco &amp; Juridique</div>
+              <div class="metric-sub">Aït Melloul (2022–2025)</div>
+            </div>
+
+            <div class="metric-tile spatial-fly-card" data-build="KPI_BENEVOLAT • 220×110">
+              <div class="metric-num">23–25</div>
+              <div class="metric-label">Club Sada Talib</div>
+              <div class="metric-sub">Comité d’organisation</div>
+            </div>
+
+            <div class="metric-tile spatial-fly-card" data-build="KPI_LANGUES • 220×110">
+              <div class="metric-num">04</div>
+              <div class="metric-label">Langues</div>
+              <div class="metric-sub">Arabe, Amazigh, FR, EN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. PARCOURS & EXPÉRIENCE (#parcours)
+         ==================================================================== -->
+    <section id="parcours" class="section" data-section-group="parcours">
+      <div class="container">
+        <div class="section-header" data-build="HEAD_PARCOURS • 1140×76">
+          <div>
+            <span class="section-index">01 // FORMATION &amp; ENGAGEMENT</span>
+            <h2 class="section-title">Parcours &amp; <span class="text-crimson">expérience</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Cursus universitaire, baccalauréat et responsabilité associative.
+          </p>
+        </div>
+
+        <h3 class="subsection-heading" style="margin-top: 0;">Formation académique</h3>
+        <div class="timeline-list">
+          <article class="timeline-row spatial-fly-card" data-build="FORM_LICENCE • 1140×96">
+            <div class="timeline-head">
+              <h3 data-type="Licence en sciences économiques et juridiques">Licence en sciences économiques et juridiques</h3>
+              <span class="timeline-date">2022–2025</span>
+            </div>
+            <p class="timeline-place">Aït Melloul</p>
+          </article>
+
+          <article class="timeline-row spatial-fly-card" data-build="FORM_BAC • 1140×96">
+            <div class="timeline-head">
+              <h3 data-type="Baccalauréat en sciences physiques">Baccalauréat en sciences physiques</h3>
+              <span class="timeline-date">2022</span>
+            </div>
+            <p class="timeline-place">Sciences physiques</p>
+          </article>
+        </div>
+
+        <h3 class="subsection-heading">Expérience associative</h3>
+        <div class="timeline-list">
+          <article class="timeline-row spatial-fly-card" data-build="EXP_SADA_TALIB • 1140×140">
+            <div class="timeline-head">
+              <h3 data-type="Responsable du comité d’organisation">Responsable du comité d’organisation</h3>
+              <span class="timeline-date">2023–2025</span>
+            </div>
+            <p class="timeline-place">Club étudiant Sada Talib</p>
+            <ul>
+              <li>Organisation et coordination des activités et événements du club étudiant.</li>
+              <li>Gestion logistique, répartition des tâches et travail d’équipe.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. COMPÉTENCES (#competences) — APPARITION EN GRILLE 3D (2E VIDÉO)
+         ==================================================================== -->
+    <section id="competences" class="section" data-section-group="competences">
+      <div class="container">
+        <div class="section-header" data-build="HEAD_COMPETENCES • 1140×76">
+          <div>
+            <span class="section-index">02 // SAVOIR-FAIRE &amp; LANGUES</span>
+            <h2 class="section-title">Mes <span class="text-crimson">compétences</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Développement web débutant, gestion &amp; comptabilité, marketing digital et langues.
+          </p>
+        </div>
+
+        <div class="cards-flex skills-3d-grid">
+          <article class="flex-card skill-tile-3d" style="--stagger: 0;" data-build="COMP_WEB • flex: 1 1 240px">
+            <div>
+              <span class="skill-code-badge">HTML / CSS</span>
+              <h3 data-type="Développement Web">Développement Web</h3>
+              <ul>
+                <li>HTML (débutant)</li>
+                <li>CSS (débutant)</li>
+                <li>Intégration de pages web et mise en page</li>
+              </ul>
+            </div>
+            <span class="level-tag">Débutant HTML / CSS</span>
+          </article>
+
+          <article class="flex-card skill-tile-3d" style="--stagger: 1;" data-build="COMP_GESTION • flex: 1 1 240px">
+            <div>
+              <span class="skill-code-badge">ÉCO &amp; DROIT</span>
+              <h3 data-type="Gestion &amp; Comptabilité">Gestion &amp; Comptabilité</h3>
+              <ul>
+                <li>Fondamentaux des sciences économiques et juridiques</li>
+                <li>Rigueur administrative, suivi et organisation</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="flex-card skill-tile-3d" style="--stagger: 2;" data-build="COMP_MARKETING • flex: 1 1 240px">
+            <div>
+              <span class="skill-code-badge">DIGITAL</span>
+              <h3 data-type="Marketing digital">Marketing digital</h3>
+              <ul>
+                <li>Présence en ligne et présentation de projets web</li>
+                <li>Communication numérique et clarté de l’information</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="flex-card skill-tile-3d" style="--stagger: 3;" data-build="COMP_LANGUES • flex: 1 1 240px">
+            <div>
+              <span class="skill-code-badge">04 LANGUES</span>
+              <h3 data-type="Langues">Langues</h3>
+              <ul>
+                <li>Arabe</li>
+                <li>Amazigh</li>
+                <li>Français</li>
+                <li>Anglais</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. MES PROJETS (#projets) — GALERIE 3D COVERFLOW / EVENTAIL (2E VIDÉO)
+         ==================================================================== -->
+    <section id="projets" class="section" data-section-group="projets">
+      <div class="container">
+        <div class="section-header" data-build="HEAD_PROJETS • 1140×76">
+          <div>
+            <span class="section-index">03 // RÉALISATIONS WEB</span>
+            <h2 class="section-title">Mes <span class="text-crimson">projets</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Naviguez dans la galerie 3D interactive ou ouvrez directement les pages et fichiers de chaque projet.
+          </p>
+        </div>
+
+        <!-- Contrôles de la galerie Coverflow 3D (inspiré de 00:11 - 00:14 de la 2e vidéo) -->
+        <div class="coverflow-toolbar" data-build="COVERFLOW_BAR • 1140×64">
+          <div class="coverflow-tabs" role="tablist" aria-label="Sélectionner un projet dans la galerie 3D">
+            <button type="button" class="cf-tab active" data-cf-index="0">01 // Khdma AGRI</button>
+            <button type="button" class="cf-tab" data-cf-index="1">02 // Blaste Café</button>
+            <button type="button" class="cf-tab" data-cf-index="2">03 // Espace réservé</button>
+          </div>
+          <div class="coverflow-nav-btns">
+            <button type="button" id="cfPrevBtn" class="btn-surface project-btn" aria-label="Projet précédent">← Précédent</button>
+            <button type="button" id="cfNextBtn" class="btn-crimson project-btn" aria-label="Projet suivant">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- Scène Coverflow 3D -->
+        <div class="coverflow-stage" id="coverflowStage">
+          <!-- PROJET 01 : KHDMA AGRI -->
+          <article class="flex-card project-card cf-card is-center" data-cf-card="0" data-build="PROJET_01 • COVERFLOW">
+            <div class="project-thumb">
+              <span class="project-thumb-badge">01 • KHDMA AGRI</span>
+              <img
+                src="Capture d'écran 2026-11-20 115637.jpg"
+                alt="Bannière du projet Khdma AGRI"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+              />
+              <svg style="display:none;" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aperçu Khdma AGRI">
+                <rect width="640" height="360" fill="#0f1f17" />
+                <rect x="44" y="46" width="552" height="268" rx="14" fill="#0b1510" stroke="#254737" stroke-width="2" />
+                <text x="72" y="102" fill="#6ee7b7" font-family="monospace" font-size="13" font-weight="700">KHDMA AGRI</text>
+                <text x="72" y="146" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="700">Plateforme d’emploi agricole</text>
+                <text x="72" y="176" fill="#9a9a9a" font-family="sans-serif" font-size="14">index.html • jobs.html • job-details.html • style.css • main.js</text>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div>
+                <div class="project-kicker">PROJET 01 // KHDMA AGRI</div>
+                <h3 data-type="Khdma AGRI">Khdma AGRI</h3>
+                <p>
+                  Projet web dédié aux offres et détails d’emploi agricole, structuré autour des pages <code>index.html</code>, <code>jobs.html</code> et <code>job-details.html</code> avec styles dans <code>style.css</code> et scripts dans <code>main.js</code>.
+                </p>
+              </div>
+
+              <div>
+                <div class="project-footer">
+                  Dossier : khdma AGRI/ (index.html, jobs.html, job-details.html, style.css, main.js)
+                </div>
+                <div class="project-actions">
+                  <a href="https://bilal-aouli.github.io/khdmAGRI/" target="_blank" rel="noopener noreferrer" class="btn-crimson project-btn">
+                    Ouvrir le projet ↗
+                  </a>
+                  <button type="button" class="btn-surface project-btn" data-open-project="khdma">
+                    Explorer les fichiers
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJET 02 : BLASTE — SITE VITRINE CAFÉ -->
+          <article class="flex-card project-card cf-card is-right" data-cf-card="1" data-build="PROJET_02 • COVERFLOW">
+            <div class="project-thumb">
+              <span class="project-thumb-badge">02 • BLASTE CAFÉ</span>
+              <img
+                src="Capture d'écran 2026-11-20 115809.jpg"
+                alt="Bannière du site vitrine Blaste Café"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+              />
+              <svg style="display:none;" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aperçu Blaste Site Vitrine Café">
+                <rect width="640" height="360" fill="#221510" />
+                <rect x="44" y="46" width="552" height="268" rx="14" fill="#160d0a" stroke="#573626" stroke-width="2" />
+                <text x="72" y="102" fill="#fbbf24" font-family="monospace" font-size="13" font-weight="700">BLASTE</text>
+                <text x="72" y="146" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="700">Blaste — Site Vitrine Café</text>
+                <text x="72" y="176" fill="#9a9a9a" font-family="sans-serif" font-size="14">index.html • produits.html • contact.html • style.css</text>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div>
+                <div class="project-kicker">PROJET 02 // SITE VITRINE CAFÉ</div>
+                <h3 data-type="Blaste — Site Vitrine Café">Blaste — Site Vitrine Café</h3>
+                <p>
+                  Site vitrine multi-pages pour un café comprenant l’accueil (<code>index.html</code>), la présentation des produits et galerie photo (<code>produits.html</code>), la page de contact (<code>contact.html</code>) et la feuille de style <code>style.css</code>.
+                </p>
+              </div>
+
+              <div>
+                <div class="project-footer">
+                  Dossier : blaste/ (index.html, produits.html, contact.html, style.css + images/)
+                </div>
+                <div class="project-actions">
+                  <a href="https://bilal-aouli.github.io/cafeblaste/" target="_blank" rel="noopener noreferrer" class="btn-crimson project-btn">
+                    Ouvrir le projet ↗
+                  </a>
+                  <button type="button" class="btn-surface project-btn" data-open-project="blaste">
+                    Explorer les pages &amp; fichiers
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJET 03 : ESPACE RÉSERVÉ -->
+          <article class="flex-card project-card project-placeholder cf-card is-left" data-cf-card="2" data-build="PROJET_03 • COVERFLOW">
+            <div class="project-thumb">
+              <span class="project-thumb-badge">03 • ESPACE RÉSERVÉ</span>
+              <img
+                src="images/projet-03-placeholder.jpg"
+                alt="Emplacement réservé pour le prochain projet HTML/CSS"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+              />
+              <svg style="display:none;" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Espace réservé prochain projet">
+                <rect width="640" height="360" fill="#111111" />
+                <rect x="44" y="46" width="552" height="268" rx="14" stroke="#333333" stroke-width="2" stroke-dasharray="8 8" />
+                <text x="320" y="170" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="600">Espace réservé</text>
+                <text x="320" y="198" text-anchor="middle" fill="#9a9a9a" font-family="monospace" font-size="13">Prochain projet HTML / CSS à intégrer</text>
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div>
+                <div class="project-kicker">PROJET 03 // EN PRÉPARATION</div>
+                <h3 data-type="Espace réservé">Espace réservé</h3>
+                <p>
+                  Emplacement prévu pour accueillir un prochain projet HTML / CSS au fur et à mesure de l’avancement.
+                </p>
+              </div>
+              <div class="project-footer">Statut : Emplacement réservé — À venir</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CONTACT (#contact)
+         ==================================================================== -->
+    <section id="contact" class="section" data-section-group="contact">
+      <div class="container">
+        <div class="section-header" data-build="HEAD_CONTACT • 1140×76">
+          <div>
+            <span class="section-index">04 // COORDONNÉES &amp; MESSAGE</span>
+            <h2 class="section-title">Me <span class="text-crimson">contacter</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Contactez Bilal Aouli directement par e-mail, téléphone ou via le formulaire ci-contre.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box spatial-fly-card" data-build="CONTACT_INFOS • 460×310">
+            <h3 data-type="Coordonnées">Coordonnées</h3>
+
+            <div class="contact-item">
+              <span class="contact-item-label">Localisation</span>
+              <span class="contact-item-value">Douar Lbibat, Chtouka Aït Baha, Maroc</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item-label">E-mail</span>
+              <a href="mailto:bilalaouli217@gmail.com" class="contact-item-value">bilalaouli217@gmail.com</a>
+            </div>
+
+            <div class="contact-item" style="margin-bottom: 0;">
+              <span class="contact-item-label">Téléphone</span>
+              <a href="tel:+212713659333" class="contact-item-value">+212 713 659 333</a>
+            </div>
+          </div>
+
+          <div class="contact-box spatial-fly-card" data-build="CONTACT_FORM • 650×340">
+            <h3 data-type="Envoyer un message">Envoyer un message</h3>
+            <form id="contactForm" action="mailto:bilalaouli217@gmail.com" method="post" enctype="text/plain">
+              <div class="form-field">
+                <label for="nom">Nom complet</label>
+                <input type="text" id="nom" name="nom" required placeholder="Votre nom complet" />
+              </div>
+
+              <div class="form-field">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" name="email" required placeholder="votre.email@exemple.com" />
+              </div>
+
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Votre message..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-crimson">Envoyer le message</button>
+              <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modale d'exploration des pages & fichiers de projet -->
+    <div id="projectModalBackdrop" class="project-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+      <div class="project-modal">
+        <div class="project-modal-head">
+          <div>
+            <span id="projectModalKicker" class="project-kicker" style="display:block;">DOSSIER DU PROJET</span>
+            <h3 id="projectModalTitle">Titre du projet</h3>
+          </div>
+          <button type="button" id="closeProjectModal" class="modal-close-btn" aria-label="Fermer la fenêtre">✕</button>
+        </div>
+        <p id="projectModalDesc" class="project-modal-desc"></p>
+        <ul id="projectModalFiles" class="modal-files-list"></ul>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <a id="projectModalLaunch" href="#" target="_blank" rel="noopener noreferrer" class="btn-crimson project-btn">
+            Ouvrir la page d’accueil ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       7. PIED DE PAGE EN 3 COLONNES
+       ====================================================================== -->
+  <footer id="siteFooter" class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#parcours">Parcours &amp; expérience</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li>Bilal Aouli</li>
+            <li>Douar Lbibat, Chtouka Aït Baha, Maroc</li>
+            <li><a href="mailto:bilalaouli217@gmail.com">bilalaouli217@gmail.com</a></li>
+            <li><a href="tel:+212713659333">+212 713 659 333</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Projets</h3>
+          <ul>
+            <li><a href="https://bilal-aouli.github.io/khdmAGRI/" target="_blank" rel="noopener noreferrer">Khdma AGRI (GitHub Pages) ↗</a></li>
+            <li><a href="https://bilal-aouli.github.io/cafeblaste/" target="_blank" rel="noopener noreferrer">Blaste — Site Vitrine Café ↗</a></li>
+            <li><a href="#projets">Explorer les fichiers des projets</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Bilal Aouli — Tous droits réservés.</span>
+        <span>Douar Lbibat, Chtouka Aït Baha, Maroc</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
