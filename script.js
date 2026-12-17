@@ -345,7 +345,7 @@
       } else if (idx === (activeProjectIndex + 1) % total) {
         card.classList.add("is-right");
       } else {
-        card.classList.add("is-left");
+        if (idx === (activeProjectIndex - 1 + total) % total) card.classList.add("is-left");
       }
     });
   }
@@ -402,28 +402,52 @@
   // Modale d'exploration des pages et fichiers des projets
   const PROJECTS_DATA = {
     khdma: {
-      kicker: "PROJET 01 // DOSSIER : khdma AGRI/",
+      kicker: "PROJET 01",
       title: "Khdma AGRI",
-      desc: "Pages et fichiers du projet Khdma AGRI :",
-      launch: "https://bilal-aouli.github.io/khdmAGRI/",
+      desc: "Pages en ligne du projet :",
+      launch: "https://bilal-aouli.github.io/khdmAGRI/index.html#how",
       files: [
-        { name: "khdma AGRI/index.html", role: "Page d’accueil", href: "khdma AGRI/index.html" },
-        { name: "khdma AGRI/jobs.html", role: "Offres d’emploi agricole", href: "khdma AGRI/jobs.html" },
-        { name: "khdma AGRI/job-details.html", role: "Détails de l’offre", href: "khdma AGRI/job-details.html" },
-        { name: "khdma AGRI/style.css", role: "Feuille de style CSS", href: "khdma AGRI/style.css" },
-        { name: "khdma AGRI/main.js", role: "Script JavaScript", href: "khdma AGRI/main.js" }
+        { name: "index.html", role: "Accueil", href: "https://bilal-aouli.github.io/khdmAGRI/index.html" },
+        { name: "jobs.html", role: "Offres d’emploi", href: "https://bilal-aouli.github.io/khdmAGRI/jobs.html" },
+        { name: "job-details.html", role: "Détails de l’offre", href: "https://bilal-aouli.github.io/khdmAGRI/job-details.html" },
+        { name: "worker-dashboard.html", role: "Espace ouvrier", href: "https://bilal-aouli.github.io/khdmAGRI/worker-dashboard.html" },
+        { name: "company-dashboard.html", role: "Espace entreprise", href: "https://bilal-aouli.github.io/khdmAGRI/company-dashboard.html" }
       ]
     },
     blaste: {
-      kicker: "PROJET 02 // DOSSIER : blaste/",
+      kicker: "PROJET 02",
       title: "Blaste — Site Vitrine Café",
-      desc: "Pages, feuille de style et visuels de la galerie du site vitrine Blaste :",
+      desc: "Pages en ligne du projet :",
       launch: "https://bilal-aouli.github.io/cafeblaste/",
       files: [
-        { name: "blaste/index.html", role: "Accueil et bannière café", href: "blaste/index.html" },
-        { name: "blaste/produits.html", role: "Produits et galerie photo", href: "blaste/produits.html" },
-        { name: "blaste/contact.html", role: "Page de contact", href: "blaste/contact.html" },
-        { name: "blaste/style.css", role: "Feuille de style CSS", href: "blaste/style.css" }
+        { name: "index.html", role: "Accueil", href: "https://bilal-aouli.github.io/cafeblaste/index.html" },
+        { name: "Produits.html", role: "Produits", href: "https://bilal-aouli.github.io/cafeblaste/Produits.html" },
+        { name: "Contact.html", role: "Contact", href: "https://bilal-aouli.github.io/cafeblaste/Contact.html" }
+      ]
+    },
+    mathafi: {
+      kicker: "PROJET 03",
+      title: "Mathafi",
+      desc: "Pages en ligne du projet :",
+      launch: "https://bilal-aouli.github.io/mathafi/mathafi-pro/",
+      files: [
+        { name: "index.html", role: "Accueil", href: "https://bilal-aouli.github.io/mathafi/mathafi-pro/index.html" },
+        { name: "museum-3d.html", role: "Musée 3D", href: "https://bilal-aouli.github.io/mathafi/mathafi-pro/museum-3d.html" },
+        { name: "object-viewer.html", role: "Visionneuse de pièces", href: "https://bilal-aouli.github.io/mathafi/mathafi-pro/object-viewer.html" },
+        { name: "game.html", role: "Jeu des trésors", href: "https://bilal-aouli.github.io/mathafi/mathafi-pro/game.html" }
+      ]
+    },
+    agrilist: {
+      kicker: "PROJET 04",
+      title: "AgriLink",
+      desc: "Pages en ligne du projet :",
+      launch: "https://bilal-aouli.github.io/AgriList/",
+      files: [
+        { name: "index.html", role: "Accueil", href: "https://bilal-aouli.github.io/AgriList/index.html" },
+        { name: "produits.html", role: "Produits", href: "https://bilal-aouli.github.io/AgriList/produits.html" },
+        { name: "about.html", role: "À propos", href: "https://bilal-aouli.github.io/AgriList/about.html" },
+        { name: "contact.html", role: "Contact", href: "https://bilal-aouli.github.io/AgriList/contact.html" },
+        { name: "coop/espace.html", role: "Espace coopérative", href: "https://bilal-aouli.github.io/AgriList/coop/espace.html" }
       ]
     }
   };

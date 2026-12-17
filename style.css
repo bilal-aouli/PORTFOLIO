@@ -1434,3 +1434,10 @@ body.tunnel-intro .cosmic-orb-wrap {
     display: none;
   }
 }
+
+/* 4e carte : cachée derrière la galerie */
+.cf-card:not(.is-center):not(.is-left):not(.is-right) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, -240px) scale(0.8);
+}
